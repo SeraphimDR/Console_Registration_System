@@ -1,27 +1,33 @@
+BOLD = "\033[1m"
+END_BALD = "\033[0m"
+
 def main_menu() -> None:
     print(
-        "<--- Welcome to the main menu! ---> \n"
+        f"{BOLD}<--- Welcome to the main menu! --->{END_BALD}\n"
         "Before we continue, you need to register or log into your account. \n"
 
         "< --------- >\n"
-
-        "Register a new account -> (register/reg/r)\n"
-        "Log in -> (login/log/l)\n"
-        "Exit the application -> (exit/e)\n\n"
-
+        f"{BOLD}Register a new account{END_BALD}\n"
+        "> (register/reg/r)\n\n"
+        
+        f"{BOLD}Log in{END_BALD}\n"
+        "> (login/log/l)\n\n"
+        
+        f"{BOLD}Exit the application{END_BALD}\n"
+        "> (exit/e)\n"
         "< --------- >"
     )
 
 def registration_menu() -> None:
     print(
-        "<--- Register a new account! ---> \n"
-        "You need to enter your username and email address and password!\n"
+        f"{BOLD}<--- Register a new account! ---> {END_BALD}\n"
+        "You need to enter your username, email address and password!\n"
     )
 
 
 def authentication_menu() -> None:
     print(
-        "<--- Log in! ---> \n"
+        f"{BOLD}<--- Log in! ---> {END_BALD}\n"
         "You need to enter your username and password:\n"
     )
 
@@ -30,27 +36,29 @@ def username_req_hint() -> None:
           "* It can't contain spaces and special characters\n"
           "* It must contain from 5 to 20 characters in it\n"
           "* It must contain at least 4 letters\n"
-          "* It must contain only english characters")
+          "* It must contain only english letters\n")
 
 def password_req_hint() -> None:
-    print("Your password must have:\n"
-          "* At least one number\n"
-          "* At least one uppercase letter\n"
-          "* At least one lowercase letter\n"
-          "* At least one special character ($, @, #, %)\n"
+    print(
+        f"{BOLD}Your password must have:{END_BALD}\n"
+          "* At least a one number\n"
+          "* At least a one uppercase letter\n"
+          "* At least a one lowercase letter\n"
+          "* At least a one special character ($, @, #, %)\n"
           "* Be between 5 and 20 characters in length\n"
           "* Must contain only english alphabet characters\n"
-          "* You password cannot contain spaces")
+          "* You password cannot contain spaces\n"
+    )
 
 def main() -> None:
     main_menu()
-    print("------------------\n")
+    print("\n------------------\n")
     registration_menu()
-    print("------------------\n")
+    print("\n------------------\n")
     authentication_menu()
-    print("------------------\n")
+    print("\n------------------\n")
     username_req_hint()
-    print("------------------\n")
+    print("\n------------------\n")
     password_req_hint()
 
 if __name__ == "__main__":

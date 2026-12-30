@@ -47,22 +47,17 @@ def username_req_check(username: str) -> tuple[str, bool]:
     upd_username = username.strip().lower()
     char_number: int = 0
     for char in upd_username:
-        if (
-            char.isascii() and char.isalpha()
-        ):  # Checks if the username has a min. letters
+        if char.isascii() and char.isalpha():  # Checks if the username has a min. letters
             char_number += 1
     if char_number <= 3:
         return "username_char_number_error", False
     if len(upd_username) < 5 or len(upd_username) > 20:
         return "username_len_error", False
     for char in upd_username:
-        if (
-            ord(char) < 48 or (57 < ord(char) < 97) or ord(char) > 122
-        ):  # Checks ASCII values if there's any symbols
+        if ord(char) < 48 or (57 < ord(char) < 97) or ord(char) > 122:  # Checks ASCII values if there's any symbols
             return "username_symbol_error", False
-
     return upd_username, True
-
+# NOTE: keep in sync with username_error_handler (user_checks, messages)
 
 # Handles and prints errors
 def username_error_handler(username: tuple[str, bool]) -> str | None:
@@ -71,30 +66,18 @@ def username_error_handler(username: tuple[str, bool]) -> str | None:
         print("Your username is not in range of 5-20")
         return None
     elif username_result_text == "username_symbol_error" and not username_status:
-        print(
-            "Your username contains special characters or you are not using english alphabet letters"
-        )
+        print("Your username contains special characters or you are not using english alphabet letters")
         return None
     elif username_result_text == "username_char_number_error" and not username_status:
         print("Your username must contain at least 4 english letters")
         return None
     return username_result_text
 
-
-# NOTE: keep in sync with username_error_handler (user_checks, messages)
-
-
 # Repeats and asks if our user okay with the username
 def is_username_suitable(username: str) -> bool:
     while True:
-        conformation = (
-            input(
-                f"Your username would be: {username}\n"
-                f"Are you sure you want to continue? ( y/n ): "
-            )
-            .lower()
-            .strip()
-        )
+        conformation = input(f"Your username would be: {username}\n"
+                             f"Are you sure you want to continue? ( y/n ): ").lower().strip()
         if conformation in ("y", "yes", "n", "no"):
             return conformation in ("y", "yes")
         print("Please enter yes or no")
@@ -112,7 +95,8 @@ def email_req_check(user_email: str) -> tuple[str, bool]:
 def is_email_suitable(email: str) -> bool:
     while True:
         conformation = (
-            input(f"Your email address would be: {email}\nAre you sure you want to continue? ( y/n ): ").lower().strip())
+            input(f"Your email address would be: {email}\n"
+                  f"Are you sure you want to continue? ( y/n ): ").lower().strip())
         if conformation in ("y", "yes", "n", "no"):
             return conformation in ("y", "yes")
         print("Please enter yes or no")
@@ -182,12 +166,10 @@ def password_repeat(password: str) -> bool:
 
 def main() -> None:
     registration_menu()
-    is_file_exists()
     username_req_hint()
+    is_file_exists()
     while True:
-        username = username_error_handler(
-            username_req_check(input("Enter your username: "))
-        )
+        username = username_error_handler(username_req_check(input("Enter your username: ")))
         if username is None:
             continue  # Explanation of the error in the username_error_handler function
         elif is_user_exists(username):
@@ -198,9 +180,7 @@ def main() -> None:
         break
 
     while True:
-        email_result, email_status = email_req_check(
-            input("Enter your email address: ")
-        )
+        email_result, email_status = email_req_check(input("Enter your email address: "))
         if not email_status:
             print(email_result)
             continue
@@ -226,13 +206,11 @@ def main() -> None:
 
     with open("users_info.json", "r+", encoding="UTF-8") as file:
         users_accounts = json.load(file)
-
         new_user = {
             "nickname": username,
             "email": email_result,
             "password": user_password,
         }
-
         users_accounts["users"].append(new_user)
         file.seek(0)
         json.dump(users_accounts, file, indent=4)

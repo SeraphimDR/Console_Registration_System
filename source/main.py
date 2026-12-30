@@ -24,6 +24,6 @@ def main() -> None:
             print("Invalid choice. Please try again.")
 
 
-# Be good!
+
 if __name__ == "__main__":
     main()

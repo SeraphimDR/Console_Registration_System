@@ -2,12 +2,8 @@ import json
 
 from user_interface_text import authentication_menu
 
-""" 
-Asks for a username -> checks if our data base contains it ( else: error ) 
-Asks for a password -> checks if it's the right password ( else: error )
-"""
 
-
+# Ensures that user nickname and password is correct
 def is_userdata_valid() -> bool:
     user_nickname = input("Enter your username: ")
     with open("users_info.json", "r", encoding="UTF-8") as file:
@@ -23,11 +19,10 @@ def is_userdata_valid() -> bool:
 def main() -> None:
     authentication_menu()
     while True:
-        user_data = is_userdata_valid()
-        if user_data:
+        if is_userdata_valid():
             print("Successfully logged in...")
             break
-        print("Invalid username or password.")
+        print("Incorrect username or password. Please note that usernames are case-sensitive!")
 
 
 if __name__ == "__main__":
