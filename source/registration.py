@@ -2,6 +2,7 @@ import json
 
 from email_validator import EmailNotValidError, validate_email
 from user_interface_text import (  # UI text menu
+    leave_hint,
     password_req_hint,
     registration_menu,
     username_req_hint,
@@ -164,20 +165,26 @@ def password_repeat(password: str) -> bool:
     return user_password_repeat == password
 
 
-def main() -> None:
+def main() -> str | None:
     registration_menu()
     username_req_hint()
     is_file_exists()
     while True:
-        username = username_error_handler(username_req_check(input("Enter your username: ")))
-        if username is None:
-            continue  # Explanation of the error in the username_error_handler function
-        elif is_user_exists(username):
-            print("Your username is already taken")
-            continue
-        if not is_username_suitable(username):  # if user wants to repeat this module
-            continue
-        break
+        leave_hint()
+        username = input("Enter your username: ")
+        match username:
+            case "b" | "back":
+                return "user_registration_return"
+            case _:
+                username_checked = username_error_handler(username_req_check(username))
+                if username_checked is None:
+                    continue  # Explanation of the error in the username_error_handler function
+                elif is_user_exists(username_checked):
+                    print("Your username is already taken")
+                    continue
+                if not is_username_suitable(username_checked):  # if user wants to repeat this module
+                    continue
+                break
 
     while True:
         email_result, email_status = email_req_check(input("Enter your email address: "))
@@ -215,6 +222,7 @@ def main() -> None:
         file.seek(0)
         json.dump(users_accounts, file, indent=4)
         print("You have successfully registered!")
+        return None
 
 
 if __name__ == "__main__":
