@@ -18,12 +18,28 @@ def main_menu() -> None:
         "< --------- >"
     )
 
+def main_menu_compact() -> None:
+    print(
+        "< --------- >\n"
+        f"{BOLD}Register a new account{END_BALD}\n"
+        "> (register/reg/r)\n\n"
+        f"{BOLD}Log in{END_BALD}\n"
+        "> (login/log/l)\n\n"
+        f"{BOLD}Exit the application{END_BALD}\n"
+        "> (exit/e)\n"
+        "< --------- >"
+    )
+
 def registration_menu() -> None:
     print(
         f"{BOLD}<--- Register a new account! ---> {END_BALD}\n"
         "You need to enter your username, email address and password!\n"
     )
 
+def leave_hint() -> None:
+    print(
+        f"{BOLD}If you want to go back, write (back/b){END_BALD}\n"
+    )
 
 def authentication_menu() -> None:
     print(
