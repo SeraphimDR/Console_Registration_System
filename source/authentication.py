@@ -13,16 +13,17 @@ def is_userdata_valid(user_nickname: str, user_password: str) -> bool:
     return False
 
 
-def main() -> str | None:
+def main() -> bool | None:
     authentication_menu()
     while True:
         leave_hint()
         user_nickname = input("Enter your username: ")
-        user_password = input("Enter your password: ")
-        match user_nickname:
+        return_check = user_nickname.lower().strip()
+        match return_check:
             case "b" | "back":
-                return "user_login_return"
+                return True
             case _:
+                user_password = input("Enter your password: ")
                 if is_userdata_valid(user_nickname, user_password):
                     print("Successfully logged in...")
                     break

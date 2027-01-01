@@ -9,7 +9,7 @@ from user_interface_text import (  # UI text menu
 )
 
 
-# Ensures that database file exists, else creates it
+# Checks whether the database file exists, if it doesn't, creates it
 def is_file_exists() -> bool:
     data = {"users": []}
     try:
@@ -21,7 +21,7 @@ def is_file_exists() -> bool:
         return False
 
 
-# Verifies if a user nickname already exists in our database
+# Checks whether a user's username exists in our database
 def is_user_exists(username: str) -> bool:
     all_usernames: set[str] = set()
     with open("users_info.json", "r", encoding="UTF-8") as file:
@@ -32,7 +32,7 @@ def is_user_exists(username: str) -> bool:
         return username in all_usernames
 
 
-# Verifies if a user email already exists in our database
+# Checks whether the user's email address exists in our database
 def is_email_exists(email: str) -> bool:
     all_emails: set[str] = set()
     with open("users_info.json", "r", encoding="UTF-8") as file:
@@ -43,7 +43,7 @@ def is_email_exists(email: str) -> bool:
         return email in all_emails
 
 
-# Checks username req.
+# Checks whether the username meets the specified requirements
 def username_req_check(username: str) -> tuple[str, bool]:
     upd_username = username.strip().lower()
     char_number: int = 0
@@ -60,7 +60,7 @@ def username_req_check(username: str) -> tuple[str, bool]:
     return upd_username, True
 # NOTE: keep in sync with username_error_handler (user_checks, messages)
 
-# Handles and prints errors
+# Error Handling and Display
 def username_error_handler(username: tuple[str, bool]) -> str | None:
     username_result_text, username_status = username
     if username_result_text == "username_len_error" and not username_status:
@@ -74,7 +74,7 @@ def username_error_handler(username: tuple[str, bool]) -> str | None:
         return None
     return username_result_text
 
-# Repeats and asks if our user okay with the username
+
 def is_username_suitable(username: str) -> bool:
     while True:
         conformation = input(f"Your username would be: {username}\n"
@@ -84,7 +84,7 @@ def is_username_suitable(username: str) -> bool:
         print("Please enter yes or no")
 
 
-# Checks e-mail req.
+# Checks email requirements
 def email_req_check(user_email: str) -> tuple[str, bool]:
     try:
         email_normalized = validate_email(user_email, check_deliverability=True)
@@ -107,7 +107,7 @@ def is_email_suitable(email: str) -> bool:
 def password_req_check(user_password: str) -> set[str]:
     is_pass_not_english: bool = False
     checks: set[str] = set()
-    if 5 <= len(user_password) <= 21:  # Checks for length
+    if 5 <= len(user_password) <= 20:  # Length check
         checks.add("password_length_check")
     for char in user_password:
         if (
@@ -115,13 +115,13 @@ def password_req_check(user_password: str) -> set[str]:
             or ord(char) in range(58, 65)
             or ord(char) in range(91, 97)
             or ord(char) in range(123, 127)
-        ):  # checks for an all special symbols
+        ):  # Checks only for special characters
             checks.add("password_symbol_check")
-        elif ord(char) in range(48, 58):  # Checks for a numbers
+        elif ord(char) in range(48, 58):  # Checking for the presence of numbers
             checks.add("password_number_check")
-        elif ord(char) in range(65, 91):  # Checks for a big char
+        elif ord(char) in range(65, 91):  # Checking for an uppercase letter
             checks.add("password_big_char_check")
-        elif ord(char) in range(97, 123):  # Checks for a small char
+        elif ord(char) in range(97, 123):  # Checking for a lowercase letter
             checks.add("password_small_char_check")
         else:
             is_pass_not_english = True
@@ -133,7 +133,7 @@ def password_req_check(user_password: str) -> set[str]:
 # NOTE: keep in sync with password_error_handler (user_checks, messages)
 
 
-# Handles and prints errors
+# Handles and displays errors
 def password_error_handler(successfully_passed_checks: set[str]) -> list[str]:
     user_checks: set[str] = {
         "password_small_char_check",
@@ -147,15 +147,15 @@ def password_error_handler(successfully_passed_checks: set[str]) -> list[str]:
     error_msg: list[str] = []
     if "password_length_check" in checks_diff:
         error_msg.append("* Your password is not in range of 5-20\n")
-    elif "password_symbol_check" in checks_diff:
+    if "password_symbol_check" in checks_diff:
         error_msg.append("* Your password must contain at least one special characters\n")
-    elif "password_number_check" in checks_diff:
+    if "password_number_check" in checks_diff:
         error_msg.append("* Your password must contain at least 1 number\n")
-    elif "password_big_char_check" in checks_diff:
+    if "password_big_char_check" in checks_diff:
         error_msg.append("* Your password must contain at least one big letter\n")
-    elif "password_small_char_check" in checks_diff:
+    if  "password_small_char_check" in checks_diff:
         error_msg.append("* Your password must contain at least 1 small letter\n")
-    elif "password_char_check" in checks_diff:
+    if "password_char_check" in checks_diff:
         error_msg.append("* Your password most likely contains letters from other languages\n")
     return error_msg
 
@@ -171,7 +171,7 @@ def main() -> str | None:
     is_file_exists()
     while True:
         leave_hint()
-        username = input("Enter your username: ")
+        username = input("Enter your username: ").strip().lower()
         match username:
             case "b" | "back":
                 return "user_registration_return"
@@ -182,12 +182,12 @@ def main() -> str | None:
                 elif is_user_exists(username_checked):
                     print("Your username is already taken")
                     continue
-                if not is_username_suitable(username_checked):  # if user wants to repeat this module
+                if not is_username_suitable(username_checked):  # asks if the user wants to repeat this module
                     continue
                 break
 
     while True:
-        email_result, email_status = email_req_check(input("Enter your email address: "))
+        email_result, email_status = email_req_check(input("Enter your email address: ").lower())
         if not email_status:
             print(email_result)
             continue
