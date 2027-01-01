@@ -13,8 +13,13 @@ def main() -> None:
                 user_interface_text.main_menu_compact()
                 continue
             case "login" | "l" | "log":
-                if authentication.main():
+                try:
+                    if authentication.main():
+                        user_interface_text.main_menu_compact()
+                        continue
+                except FileNotFoundError: # When someone tries to log in before the database has been created
                     user_interface_text.main_menu_compact()
+                    print("Database was not found. Please register first.")
                     continue
                 print("You're fine! Now drink some tee 🍵 with a cat 🐈‍⬛!")
                 break

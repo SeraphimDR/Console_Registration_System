@@ -125,5 +125,5 @@ venv.bak/
 dmypy.json
 
 # Project Files:
-/source/users_info.json
+users_info.json
 /notes.md
